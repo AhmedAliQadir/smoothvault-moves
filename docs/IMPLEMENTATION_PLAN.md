@@ -96,9 +96,9 @@ Console once it's set up. (Google Fonts were unreachable from the test machine, 
 5. [ ] `scripts/site/publish.sh` (prepares the commit on a local `gh-pages` worktree and shows the diff).
 6. [ ] With approval: `scripts/site/publish.sh --push`.
 7. [ ] In GitHub → Settings → Pages: custom domain still `smoothvaultmoves.co.uk`, **Enforce HTTPS** ticked.
-8. [ ] After 5 minutes, check on a phone: home, a service page, `/review/`, `/quote`, call and WhatsApp buttons, quote form.
-9. [ ] Run https://validator.schema.org/ and https://search.google.com/test/rich-results on `/` and `/services/home-removals/`.
-10. [ ] Run PageSpeed Insights on `/` (phone).
+8. [x] After 5 minutes, check on a phone: home, a service page, `/review/`, `/quote`, call and WhatsApp buttons, quote form.
+9. [x] Schema.org validator on `/`, `/services/`, `/services/home-removals/`: 0 errors, 0 warnings. [ ] Rich Results Test: still to do in a signed-in browser (Google refused the unsigned automated run).
+10. [x] Lighthouse 12 (the PageSpeed Insights engine) on the live site; the PSI website/API itself was over its free daily quota.
 11. [ ] Search Console: submit `https://smoothvaultmoves.co.uk/sitemap.xml`; request indexing for `/services/`.
 12. [ ] Bing Webmaster Tools: import from Search Console.
 
@@ -113,3 +113,20 @@ Console once it's set up. (Google Fonts were unreachable from the test machine, 
   ignored by GitHub Pages), server-side redirects, and cookieless analytics.
 * Bring the React source on `master` in line or retire it, and correct `master`'s README, which still describes
   a Cloudflare Pages deploy that never happened.
+
+## Post-launch checks (1 December 2026)
+
+Run from the cloud session against the live site after deploying `gh-pages` commit `7ed447d`.
+
+| Check | Result |
+| --- | --- |
+| Live URLs (15 key pages/assets) | All 200; `/quote` and `/reviews` redirect correctly; live files identical to `site/` |
+| Browser tests on the live domain (62 checks, phone/tablet/desktop) | All passed |
+| Schema.org validator: `/` | 0 errors, 0 warnings. Types: MovingCompany, WebSite, WebPage, FAQPage, OfferCatalog/Offer/Service, OpeningHoursSpecification, ContactPoint, City, Country |
+| Schema.org validator: `/services/` | 0 errors, 0 warnings. Adds BreadcrumbList |
+| Schema.org validator: `/services/home-removals/` | 0 errors, 0 warnings. Service, BreadcrumbList, FAQPage, MovingCompany, WebPage, WebSite |
+| Google Rich Results Test | **Not completed**: Google answered "Something went wrong. Log in and try again" to the automated browser. Run it in a signed-in Chrome (docs/CLAUDE_DESKTOP_HANDOFF.md) |
+| PageSpeed Insights website/API | Not run: Google's free (keyless) daily quota was exhausted |
+| Lighthouse 12 on the live site (same engine as PSI) | `/` phone 100/100/100/100 (LCP 1.4 s, CLS 0); `/` desktop 100/100/100/100 (LCP 0.4 s); `/services/home-removals/` phone 100/100/100/100 (LCP 1.1 s); desktop 100/100/100/100. Order: performance/accessibility/best practices/SEO. Lab data; no field data yet |
+| GitHub Pages "Enforce HTTPS" | Not verifiable from this session (API path blocked). HTTPS works and www redirects to the apex; check the tick box in repo Settings → Pages |
+| Search Console, Bing Webmaster Tools | Not started: need the owner's Google/Microsoft sign-in (handoff doc, tasks 6–7) |

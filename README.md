@@ -1,5 +1,12 @@
 # Smooth Vault Moves
 
+> **What's live:** https://smoothvaultmoves.co.uk is served by GitHub Pages from the `gh-pages` branch, a static
+> site whose source is the [`site/`](site/README.md) folder. Build and check it with `npm run site:build` and
+> `npm run site:check`; deploy with `scripts/site/publish.sh` (approval needed). Start with
+> [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and [docs/CLIENT_ACTION_REQUIRED.md](docs/CLIENT_ACTION_REQUIRED.md).
+> The React + Three.js version described below is **not** deployed, and the Cloudflare Pages steps under
+> "Deploying" were never carried out.
+
 Website for Smooth Vault Moves, a family-run removals and secure storage company covering England, Scotland and Wales. React + TypeScript, built with Vite, with a scroll-driven Three.js hero in which a branded van loads boxes, stops at a storage vault and delivers to a new home.
 
 Pages: the home page, `/privacy/`, `/terms/`, `/review/` (where the review-card QR code points) and a `404.html`.

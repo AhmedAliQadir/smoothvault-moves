@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local secrets and deployment worktree
+.env
+.env.*
+!.env.example
+.gh-pages-worktree/
+# Review invitation log, if kept locally (contains customer data)
+review-log*.csv

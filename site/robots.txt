@@ -1,3 +1,6 @@
+# Smooth Vault Moves. All public pages may be crawled, including by search and AI crawlers
+# (Googlebot, Bingbot, OAI-SearchBot, GPTBot, PerplexityBot...). Nothing private lives on this site.
+# Changing what AI crawlers may use for training is a business decision: see docs/AI_VISIBILITY_MONITORING.md.
 User-agent: *
 Allow: /
 
